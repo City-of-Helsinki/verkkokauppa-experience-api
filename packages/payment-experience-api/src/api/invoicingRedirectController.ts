@@ -100,6 +100,7 @@ export class InvoicingRedirectController extends AbstractController {
       }
 
       // KYV-1438 Separate handling for invoice subscriptions
+      // no payment done yet, not receipt sent yet. Just redirect
       if (order.type == 'subscription') {
         await this.handleInvoicingSubscription(order)
 
