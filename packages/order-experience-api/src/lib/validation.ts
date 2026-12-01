@@ -46,6 +46,7 @@ export const invoiceSchema = yup.object().shape({
   postcode: yup.string().required(),
   city: yup.string().required(),
   ovtId: yup.string().notRequired(),
+  poNumber: yup.string().notRequired(),
 })
 
 export const validateCustomer = (p: OrderCustomer): Promise<boolean> => {

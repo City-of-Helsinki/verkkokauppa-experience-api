@@ -173,6 +173,7 @@ export type CreatedTestOrder = {
     postcode: string
     city: string
     ovtId: string
+    poNumber: string
   }
   status: string
   subscriptionId: string
