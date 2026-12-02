@@ -81,6 +81,8 @@ components:
           type: string
         ovtId:
           type: string
+        poNumber:
+          type: string
     PaymentMethod:
       type: object
       required:

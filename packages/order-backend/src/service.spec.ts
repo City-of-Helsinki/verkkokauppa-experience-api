@@ -62,6 +62,7 @@ const orderBackendInvoiceMock = {
     postcode: 'postcode',
     city: 'city',
     ovtId: 'ovtId',
+    poNumber: 'poNumber',
   },
 }
 
@@ -83,6 +84,7 @@ const orderInvoiceMock = {
     postcode: 'postcode',
     city: 'city',
     ovtId: 'ovtId',
+    poNumber: 'poNumber',
   },
 }
 
