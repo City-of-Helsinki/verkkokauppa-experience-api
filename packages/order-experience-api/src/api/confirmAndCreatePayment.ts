@@ -4,6 +4,7 @@ import {
   confirmOrder,
   calculateTotalsFromItems,
   getOrder,
+  createSubscriptionFromOrder,
 } from '@verkkokauppa/order-backend'
 import {
   createPaymentFromUnpaidOrder,
@@ -44,6 +45,33 @@ export class ConfirmAndCreatePayment extends AbstractController<
     } = req
 
     const orderForCheck = await getOrder({ orderId, user })
+
+    // KYV-1438 invoicing subscription creates subscription but no payment yet
+    if (
+      orderForCheck.type &&
+      orderForCheck.type == 'subscription' &&
+      orderForCheck.invoicingDate
+    ) {
+      // create subscription
+      await createSubscriptionFromOrder({ orderId, user })
+
+      // success url
+      const paymentUrl =
+        'https://localhost:3000/' + orderId + '/subscription-created'
+      return this.created(
+        res,
+        new Data({
+          ...orderForCheck,
+          payment: {
+            timestamp: orderForCheck.invoicingDate,
+            paymentMethod: 'helsinki-invoice',
+            paymentGateway: 'offline',
+            paymentUrl,
+          },
+        }).serialize()
+      )
+    }
+
     checkValidityForCheckout(orderForCheck)
 
     const order = await confirmOrder({ orderId, user })

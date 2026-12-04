@@ -57,6 +57,32 @@ export const createSubscriptionsFromOrder = async (
   }
 }
 
+export const createSubscriptionFromOrder = async (p: {
+  orderId: string
+  user: string
+}): Promise<Subscription> => {
+  const { orderId, user: userId } = p
+  if (!process.env.ORDER_BACKEND_URL) {
+    throw new Error('No order backend URL set')
+  }
+  const url = `${process.env.ORDER_BACKEND_URL}/subscription/create-one-from-order`
+  try {
+    const result = await axios.get<Subscription>(url, {
+      params: { orderId, userId },
+    })
+    return result.data
+  } catch (e) {
+    if (e.response?.status === 404) {
+      throw new OrderNotFoundError()
+    }
+    throw new ExperienceFailure({
+      code: 'failed-to-create-subscription-from-order',
+      message: `Failed to create subscription from order ${orderId}`,
+      source: e,
+    })
+  }
+}
+
 export const getSubscription = async (p: {
   id: string
   user: string

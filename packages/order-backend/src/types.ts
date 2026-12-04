@@ -108,6 +108,7 @@ export interface OrderBackendResponse {
   subscriptionId?: string
   invoice?: OrderInvoice
   lastValidPurchaseDateTime?: Date
+  invoicingDate?: string
 }
 
 export type OrderWithItemsBackendResponse = {

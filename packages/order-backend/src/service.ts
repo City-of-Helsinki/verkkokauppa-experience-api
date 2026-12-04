@@ -1,4 +1,3 @@
-import axios from 'axios'
 // import bwipjs from 'bwip-js'
 import bwipjs = require('bwip-js')
 import { PDFDocument } from 'pdf-lib'
@@ -42,6 +41,7 @@ import { sendErrorNotification } from '@verkkokauppa/message-backend'
 import { format, isAfter } from 'date-fns'
 import { formatToTimeZone } from 'date-fns-timezone'
 import { utcToZonedTime, zonedTimeToUtc } from 'date-fns-tz'
+import axios from 'axios'
 
 const getBackendUrl = () => {
   const url = process.env.ORDER_BACKEND_URL
@@ -412,6 +412,7 @@ export const transFormBackendOrder = (
       invoice,
       lastValidPurchaseDateTime,
       incrementId,
+      invoicingDate,
     },
     items,
     flowSteps,
@@ -449,6 +450,7 @@ export const transFormBackendOrder = (
     flowSteps,
     paymentMethod,
     incrementId,
+    invoicingDate,
   }
   if (lastValidPurchaseDateTime) {
     data = {

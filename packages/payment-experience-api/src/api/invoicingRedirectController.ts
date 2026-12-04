@@ -9,7 +9,6 @@ import type { Request, Response } from 'express'
 import {
   createInvoicingEntryForOrder,
   getOrder,
-  Order,
   OrderNotFoundError,
   setOrderAsAccounted,
 } from '@verkkokauppa/order-backend'
@@ -102,7 +101,7 @@ export class InvoicingRedirectController extends AbstractController {
       // KYV-1438 Separate handling for invoice subscriptions
       // no payment done yet, not receipt sent yet. Just redirect
       if (order.type == 'subscription') {
-        await this.handleInvoicingSubscription(order)
+        await this.handleInvoicingSubscription()
 
         // redirect to success
         return res.redirect(
@@ -303,7 +302,7 @@ export class InvoicingRedirectController extends AbstractController {
     }
   }
 
-  private async handleInvoicingSubscription(order: Order) {
+  private async handleInvoicingSubscription() {
     // TODO: what is needed?
   }
 }
