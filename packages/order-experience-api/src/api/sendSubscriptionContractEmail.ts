@@ -45,8 +45,11 @@ export class SendSubscriptionContractEmail extends AbstractController<
     // Assumption: subscription is currently on its first order
     const subscription = await getSubscriptionAdmin({ id })
 
+    // KYV-1457 invoice subscription does not have payment for now
     const [payment, merchant] = await Promise.all([
-      getPaymentForOrder(subscription),
+      subscription?.invoicingDate
+        ? Promise.resolve(null)
+        : getPaymentForOrder(subscription),
       getMerchantDetailsWithNamespaceAndMerchantId(
         subscription.namespace,
         subscription?.merchantId || ''
@@ -57,7 +60,9 @@ export class SendSubscriptionContractEmail extends AbstractController<
       createSubscriptionContractBinary({
         ...subscription,
         merchantName: merchant.merchantName,
-        firstPaymentDate: parseTimestamp(payment.timestamp).toISOString(),
+        firstPaymentDate: payment
+          ? parseTimestamp(payment.timestamp).toISOString()
+          : subscription.invoicingDate,
         secondPaymentDate: subscription.renewalDate,
       }),
       downloadMerchantTermsOfServiceBinary(merchant),
