@@ -230,6 +230,7 @@ export class InvoicingRedirectController extends AbstractController {
                 customerAddress: order.invoice?.address,
                 customerPostcode: order.invoice?.postcode,
                 customerCity: order.invoice?.city,
+                poNumber: order.invoice?.poNumber,
                 material: productInvoicing.material,
                 orderType: productInvoicing.orderType,
                 salesOrg: productInvoicing.salesOrg,

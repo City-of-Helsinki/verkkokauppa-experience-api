@@ -53,6 +53,7 @@ export interface OrderInvoice {
   postcode: string
   city: string
   ovtId?: string
+  poNumber?: string
 }
 
 export interface OrderInvoiceRequest {
@@ -64,6 +65,7 @@ export interface OrderInvoiceRequest {
   postcode: string
   city: string
   ovtId?: string
+  poNumber?: string
 }
 
 export type OrderType = 'subscription' | 'order'
@@ -179,6 +181,7 @@ export interface OrderItemInvoicing {
   customerAddress: string
   customerPostcode: string
   customerCity: string
+  poNumber?: string | null
   material: string
   orderType: string
   salesOrg: string

@@ -156,6 +156,7 @@ export interface OrderInvoice {
   postcode: string
   city: string
   ovtId?: string
+  poNumber?: string
 }
 
 export type OrderType = 'subscription' | 'order'

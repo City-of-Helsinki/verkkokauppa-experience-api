@@ -1,6 +1,7 @@
 import type {
   OrderCustomer,
   OrderItemRequest,
+  OrderType,
 } from '@verkkokauppa/order-backend'
 import * as yup from 'yup'
 
@@ -46,6 +47,7 @@ export const invoiceSchema = yup.object().shape({
   postcode: yup.string().required(),
   city: yup.string().required(),
   ovtId: yup.string().notRequired(),
+  poNumber: yup.string().notRequired(),
 })
 
 export const validateCustomer = (p: OrderCustomer): Promise<boolean> => {
@@ -60,10 +62,7 @@ export const paymentFiltersSchema = yup.array().of(
   })
 )
 
-export const typeSchema = yup.object().shape({
-  type: yup
-    .string()
-    .matches(/^(order|subscription)?$/, { excludeEmptyString: true })
-    .trim()
-    .ensure(),
-})
+export const typeSchema = yup
+  .mixed<OrderType>()
+  .oneOf(['order', 'subscription'])
+  .notRequired()
