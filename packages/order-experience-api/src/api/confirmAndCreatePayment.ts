@@ -45,6 +45,7 @@ export class ConfirmAndCreatePayment extends AbstractController<
     } = req
 
     const orderForCheck = await getOrder({ orderId, user })
+    const order = await confirmOrder({ orderId, user })
 
     // KYV-1438 invoicing subscription creates subscription but no payment yet
     if (
@@ -65,6 +66,7 @@ export class ConfirmAndCreatePayment extends AbstractController<
           payment: {
             timestamp: orderForCheck.invoicingDate,
             paymentMethod: 'helsinki-invoice',
+            paymentMethodLabel: 'Helsinki lasku',
             paymentGateway: 'offline',
             paymentUrl,
           },
@@ -74,7 +76,6 @@ export class ConfirmAndCreatePayment extends AbstractController<
 
     checkValidityForCheckout(orderForCheck)
 
-    const order = await confirmOrder({ orderId, user })
     const orderTotals = calculateTotalsFromItems(order)
     const merchantId = parseMerchantIdFromFirstOrderItem(order)
 

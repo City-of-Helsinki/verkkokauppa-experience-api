@@ -88,16 +88,6 @@ export class InvoicingRedirectController extends AbstractController {
         redirectUrl.searchParams.append('orderId', order.orderId)
       }
 
-      const merchantId = parseMerchantIdFromFirstOrderItem(order)
-
-      if (!merchantId) {
-        logger.error('Free: No merchantId found from order')
-        return res.redirect(
-          302,
-          InvoicingRedirectController.fault(redirectUrl, user)
-        )
-      }
-
       // KYV-1438 Separate handling for invoice subscriptions
       // no payment done yet, not receipt sent yet. Just redirect
       if (order.type == 'subscription') {
@@ -107,6 +97,16 @@ export class InvoicingRedirectController extends AbstractController {
         return res.redirect(
           302,
           InvoicingRedirectController.success(redirectUrl, user)
+        )
+      }
+
+      const merchantId = parseMerchantIdFromFirstOrderItem(order)
+
+      if (!merchantId) {
+        logger.error('Free: No merchantId found from order')
+        return res.redirect(
+          302,
+          InvoicingRedirectController.fault(redirectUrl, user)
         )
       }
 

@@ -326,13 +326,15 @@ export const getPaymentMethodList = async (parameters: {
   merchantId: string | null
 }): Promise<PaymentMethod[]> => {
   const { merchantId, order } = parameters
+
+  // Needs to work without merchantId (orderItems) in case only invoice is needed (defaultPaymentMethods)
   const [
     onlineMethods,
     defaultPaymentMethods,
     orderPaymentFilters,
     merchantPaymentFilters,
   ] = await Promise.all([
-    getOnlinePaymentMethods(parameters),
+    merchantId ? getOnlinePaymentMethods(parameters) : Promise.resolve(null),
     getDefaultPaymentMethods(),
     getOrderPaymentFilters(parameters.order),
     merchantId ? getMerchantPaymentFilters({ merchantId }) : [],
@@ -347,7 +349,8 @@ export const getPaymentMethodList = async (parameters: {
       // Exclude null, undefined, empty string, and NaN
       return item !== null && item !== undefined
     })
-  let filteredPaymentFilters = onlineMethods
+  const basePaymentMethodArray = onlineMethods ? onlineMethods : []
+  let filteredPaymentFilters = basePaymentMethodArray
     .concat(defaultPaymentMethods)
     .filter((item) => {
       // Exclude empty arrays and empty objects

@@ -29,6 +29,7 @@ export class GetPaymentMethodListController extends AbstractController<
 
     const order = await getOrder({ orderId, user })
     const merchantId = parseMerchantIdFromFirstOrderItem(order)
+
     const dto = new Data(
       await getPaymentMethodList({
         order,
