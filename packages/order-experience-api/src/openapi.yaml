@@ -677,8 +677,8 @@ paths:
                       description: order or subscription. Use subscription if creating invoice subscription from this order
                     invoicingDate:
                       type: string
-                      format: date-time
-                      description: ISO 8601 date time format with offset from UTC. Use only if creating invoicing subscription
+                      format: date
+                      description: ISO 8601 date format. Use only if creating invoicing subscription
                     paymentFilters:
                       type: array
                       items:
