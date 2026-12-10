@@ -44,8 +44,12 @@ export class InvoicingRedirectController extends AbstractController {
     return url.toString()
   }
 
+  // subscription created is internal url for created invoice subscription (no receipt yet)
   private static success = (url: URL, user?: string) => {
-    if (!url.pathname.includes('success')) {
+    if (
+      !url.pathname.includes('success') &&
+      !url.pathname.includes('subscription-created')
+    ) {
       url.pathname += 'success'
     }
     if (user) {
@@ -74,6 +78,12 @@ export class InvoicingRedirectController extends AbstractController {
 
       const order = await getOrder({ orderId, user })
 
+      // if this was invoicing subscription then there is no payment or invoice yet.
+      // redirect to subscription created
+      if (order?.type == 'subscription' && order?.invoicingDate != null) {
+        redirectUrl.pathname += 'subscription-created'
+      }
+
       const serviceConfigurationRedirectUrl = await getPublicServiceConfiguration(
         {
           namespace: order.namespace,
@@ -81,6 +91,7 @@ export class InvoicingRedirectController extends AbstractController {
         }
       )
 
+      // if set, then redirect to configured return url
       if (serviceConfigurationRedirectUrl?.configurationValue) {
         redirectUrl = new URL(
           serviceConfigurationRedirectUrl.configurationValue
@@ -91,8 +102,6 @@ export class InvoicingRedirectController extends AbstractController {
       // KYV-1438 Separate handling for invoice subscriptions
       // no payment done yet, not receipt sent yet. Just redirect
       if (order.type == 'subscription') {
-        await this.handleInvoicingSubscription()
-
         // redirect to success
         return res.redirect(
           302,
@@ -301,9 +310,5 @@ export class InvoicingRedirectController extends AbstractController {
         InvoicingRedirectController.success(redirectUrl, user)
       )
     }
-  }
-
-  private async handleInvoicingSubscription() {
-    // TODO: what is needed?
   }
 }

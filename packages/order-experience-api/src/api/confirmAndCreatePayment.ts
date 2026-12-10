@@ -46,6 +46,9 @@ export class ConfirmAndCreatePayment extends AbstractController<
 
     const orderForCheck = await getOrder({ orderId, user })
     const order = await confirmOrder({ orderId, user })
+    checkValidityForCheckout(orderForCheck)
+
+    const paymentUrl = await getPaymentUrl({ ...order, gateway })
 
     // KYV-1438 invoicing subscription creates subscription but no payment yet
     if (
@@ -57,8 +60,8 @@ export class ConfirmAndCreatePayment extends AbstractController<
       await createSubscriptionFromOrder({ orderId, user })
 
       // success url
-      const paymentUrl =
-        'https://localhost:3000/' + orderId + '/subscription-created'
+      // const paymentUrl =
+      //   'https://localhost:3000/' + orderId + '/subscription-created'
       return this.created(
         res,
         new Data({
@@ -73,8 +76,6 @@ export class ConfirmAndCreatePayment extends AbstractController<
         }).serialize()
       )
     }
-
-    checkValidityForCheckout(orderForCheck)
 
     const orderTotals = calculateTotalsFromItems(order)
     const merchantId = parseMerchantIdFromFirstOrderItem(order)
@@ -99,8 +100,6 @@ export class ConfirmAndCreatePayment extends AbstractController<
       language,
       merchantId,
     })
-
-    const paymentUrl = await getPaymentUrl({ ...order, gateway })
 
     return this.created(
       res,

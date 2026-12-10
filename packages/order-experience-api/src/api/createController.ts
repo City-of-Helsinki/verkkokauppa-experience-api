@@ -14,6 +14,7 @@ import {
   Order,
   getEndOfDayInFinland,
   isVatPercentageUsedInOrderItems,
+  setCustomerToOrder,
 } from '@verkkokauppa/order-backend'
 import {
   PaymentFilter,
@@ -88,9 +89,10 @@ export class CreateController extends AbstractController<typeof requestSchema> {
       lastValidPurchaseDateTime,
       type,
       invoicingDate,
+      customer,
     } = req.body
     logger.debug(`Create Order for namespace ${namespace} and user ${user}`)
-    const orderData = await createOrder({
+    let orderData = await createOrder({
       namespace,
       user,
       lastValidPurchaseDateTime,
@@ -103,11 +105,20 @@ export class CreateController extends AbstractController<typeof requestSchema> {
       paymentFilters
     )
 
-    const dto = new Data({
+    if (customer) {
+      orderData = await setCustomerToOrder({
+        orderId: orderData.orderId,
+        user,
+        customer: customer,
+      })
+    }
+
+    const orderDto = new Data({
       ...orderData,
       paymentFilters: paymentFiltersData,
     })
-    return this.created<any>(res, dto.serialize())
+
+    return this.created<any>(res, orderDto.serialize())
   }
 
   protected async createWithItems(
