@@ -48,14 +48,14 @@ export class ConfirmAndCreatePayment extends AbstractController<
     const order = await confirmOrder({ orderId, user })
     checkValidityForCheckout(orderForCheck)
 
-    const paymentUrl = await getPaymentUrl({ ...order, gateway })
-
     // KYV-1438 invoicing subscription creates subscription but no payment yet
     if (
       orderForCheck.type &&
       orderForCheck.type == 'subscription' &&
       orderForCheck.invoicingDate
     ) {
+      const paymentUrl = await getPaymentUrl({ ...order, gateway })
+
       // create subscription
       await createSubscriptionFromOrder({ orderId, user })
 
@@ -100,6 +100,8 @@ export class ConfirmAndCreatePayment extends AbstractController<
       language,
       merchantId,
     })
+
+    const paymentUrl = await getPaymentUrl({ ...order, gateway })
 
     return this.created(
       res,
