@@ -131,6 +131,8 @@ components:
               type: string
             orderType:
               type: string
+            invoicingContactInfo:
+              type: string
         nextEntity:
           type: object
           properties:
@@ -168,6 +170,8 @@ components:
         material:
           type: string
         orderType:
+          type: string
+        invoicingContactInfo:
           type: string
     ProductAccounting:
       type: object
