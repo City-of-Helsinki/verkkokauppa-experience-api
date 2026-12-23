@@ -183,6 +183,7 @@ export interface OrderItemInvoicing {
   poNumber?: string | null
   material: string
   orderType: string
+  invoicingContactInfo?: string
   salesOrg: string
   salesOffice: string
   materialDescription: string

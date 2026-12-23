@@ -182,6 +182,10 @@ export class InvoicingRedirectController extends AbstractController {
                 profitCenter: yup.string().nullable().default(''),
                 project: yup.string().nullable().default(''),
                 operationArea: yup.string().nullable().default(''),
+                invoicingContactInfo: yup
+                  .string()
+                  .notRequired()
+                  .default(undefined),
               })
               .test(
                 'Only one accounting identifier',
@@ -232,6 +236,7 @@ export class InvoicingRedirectController extends AbstractController {
                 profitCenter: productAccounting?.profitCenter,
                 project: productAccounting?.project,
                 operationArea: productAccounting.operationArea,
+                invoicingContactInfo: productInvoicing?.invoicingContactInfo,
               })
           }),
         })

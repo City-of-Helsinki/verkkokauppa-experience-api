@@ -46,6 +46,7 @@ export type ProductInvoicing = {
   salesOffice: string
   material: string
   orderType: string
+  invoicingContactInfo?: string
 }
 
 export const createProductInvoicing = async (p: {
